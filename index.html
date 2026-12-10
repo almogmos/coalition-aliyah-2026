@@ -616,7 +616,8 @@ const TK=[
 {big:"אין עוגן",tone:"ch",h:"אתיופיה ובני מנשה בלי תקציב בהסכמים",p:"לאתיופיה יש התחייבות בלי סכום. לבני מנשה יש תקציב רק לגל של מאי 2027.",ids:["ethi","bm"]}
 ];
 const CMP=[
-["plan","סעיף עידוד עלייה במשרד, לשנה",71.5,"2026",151.5,"2029 עם ההסכם","פי 2.1","opp","מניח שהבסיס הקיים נשמר והתוכנית הלאומית באה מעליו."],
+["plan","התוכנית הלאומית לעלייה, לשנה",0,"היום, אין תקציב ייעודי",80,"2029 עד 2031 בהסכם","חדש","opp","330 מיליון על פני חמש שנים: 30, 60, 80, 80, 80. זה הכסף החדש הגדול ביותר בהסכמים."],
+["plan","סעיף עידוד עלייה במשרד, לשנה",71.5,"2026",151.5,"2029 עם ההסכם","פי 2.1","opp","הבסיס הקיים, ועליו 80 מיליון של התוכנית הלאומית."],
 ["ofek","אופק ישראלי, לשנה",35,"2022 עד 2026",35,"2027 עד 2031","ללא שינוי","fol","אותו סכום בדיוק: הבטחת רציפות, לא כסף חדש."],
 ["byOlim","תמיכות בעמותות עולים, לשנה",8,"2025",18,"2027 עם ביחד","פי 2.2","opp","ביחד מוסיפה 10 מיליון בשנה עד 2030, מעל קופה שעלתה מכ-3 מיליון ב-2024."],
 ["plan","כל תקציב משרד העלייה",1540,"2026",1672,"2029 עם ההסכם","+9%","opp","בשנת השיא, כולל קופת הארגונים. המשרד קוצץ בכ-160 מיליון ב-2025."],
@@ -643,7 +644,7 @@ function chart(){
 }
 function pills(){$("pills").innerHTML=progs.slice().sort((a,b)=>b.bud-a.bud).map(d=>`<button class="pill" data-p="${esc(d.prog)}" aria-pressed="false"><i style="background:${PCOL[d.prog]}"></i>${esc(d.prog)}${d.id==="ofek"?BC:BN()}</button>`).join("");$("pills").querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>{sel=sel===b.dataset.p?"":b.dataset.p;chart()}))}
 function cmp(){
- $("cmp").innerHTML=CMP.map((c,i)=>{const m=Math.max(c[2],c[4])||1;return `<div class="cr" data-i="${i}" role="button" tabindex="0"><h4>${esc(c[1])}<span class="vd t-${c[7]}">${esc(c[6])}</span></h4><div class="br"><span class="lb">${esc(c[3])}</span><span class="tr"><i style="width:${(c[2]/m*100).toFixed(1)}%;background:#c7c7cc"></i></span><span class="v">${fmt(c[2])}</span></div><div class="br"><span class="lb">${esc(c[5])}</span><span class="tr"><i style="width:${(c[4]/m*100).toFixed(1)}%;background:linear-gradient(270deg,#0071e3,#4aa3ff)"></i></span><span class="v">${fmt(c[4])}</span></div><p class="nt">${esc(c[8])}</p></div>`}).join("");
+ $("cmp").innerHTML=CMP.map((c,i)=>{const m=Math.max(c[2],c[4])||1;return `<div class="cr" data-i="${i}" role="button" tabindex="0"><h4>${esc(c[1])}<span class="vd t-${c[7]}">${esc(c[6])}</span></h4><div class="br"><span class="lb">${esc(c[3])}</span><span class="tr"><i style="width:${(c[2]/m*100).toFixed(1)}%;background:#c7c7cc"></i></span><span class="v">${fmt(c[2])||"0"}</span></div><div class="br"><span class="lb">${esc(c[5])}</span><span class="tr"><i style="width:${(c[4]/m*100).toFixed(1)}%;background:linear-gradient(270deg,#0071e3,#4aa3ff)"></i></span><span class="v">${fmt(c[4])}</span></div><p class="nt">${esc(c[8])}</p></div>`}).join("");
  $("cmp").querySelectorAll(".cr").forEach(r=>{const f=()=>{const c=CMP[r.dataset.i];openIds([c[0]],byId[c[0]].t)};r.addEventListener("click",f);r.addEventListener("keydown",e=>{if(e.key==="Enter")f()})});
  $("other").innerHTML=OTHER.map(o=>`<li><b>${esc(o[0])}</b>${o[3]?`<a href="#items" data-id="${o[3]}" style="color:inherit">${esc(o[1])}</a>`:esc(o[1])}<br><span>${esc(o[2])}</span></li>`).join("");
  $("other").querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openIds([a.dataset.id],byId[a.dataset.id].t)}));
