@@ -187,7 +187,7 @@ button,select,input{font:inherit;color:inherit}
 </style>
 <section class="ch" id="items"><div class="wrap">
  <h2>כל הסעיפים</h2>
- <p class="intro">מסודרים לפי חשיבות לעבודה שלנו. לחיצה על סעיף פותחת את הנוסח, הרקע ומה עושים.</p>
+ <p class="intro">מסודרים לפי חשיבות לעבודה שלנו. לחיצה על סעיף פותחת את הנוסח, הרקע ומה עוד לא ברור.</p>
  <div class="tools">
   <div class="srch">
    <input type="search" id="q" placeholder="חפשו: נתיב, גיור, אופק, עברית, אתיופיה..." aria-label="חיפוש">
@@ -335,6 +335,25 @@ footer{background:#fbfbfd;border-top:1px solid var(--line)}
 .fig1 .mini{margin-top:10px;font-size:14px;color:var(--ink)}
 .pill .bdg{margin-inline-start:2px}
 .pill[aria-pressed=true] .bdg{background:rgba(255,255,255,.2);color:#fff}
+/* charts in the page language */
+.chart{background:#fff;box-shadow:var(--sh);border:1px solid rgba(0,0,0,.04)}
+.chart h3{font-size:19px;font-weight:700}
+.cols{gap:clamp(10px,2vw,18px);padding-top:6px;background:repeating-linear-gradient(to top,transparent 0 47px,rgba(0,0,0,.05) 47px 48px)}
+.stk{gap:2px;border-radius:12px 12px 6px 6px}
+.stk i{border-top:0;border-radius:3px}
+.col .tot{font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--ink)}
+.col .yr{font-weight:600;font-size:13.5px}
+.chart.rv .stk{transform:scaleY(0);transform-origin:bottom;transition:transform 1s var(--ease) .15s,height .35s ease}
+.chart.rv.in .stk{transform:none}
+.br .tr{height:10px;background:#ececf0}
+.br .v{font-weight:700;letter-spacing:-.01em}
+.br .lb{font-size:13.5px}
+.cr h4{font-weight:700;font-size:16.5px}
+.cr .tr i{transform:scaleX(0);transform-origin:right center;transition:transform 1s var(--ease)}
+.cr.seen .tr i{transform:none}
+.cr .nt{color:var(--mut)}
+.other{background:var(--soft)}
+.other li b{font-weight:800;letter-spacing:-.02em}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -624,7 +643,7 @@ function chart(){
 }
 function pills(){$("pills").innerHTML=progs.slice().sort((a,b)=>b.bud-a.bud).map(d=>`<button class="pill" data-p="${esc(d.prog)}" aria-pressed="false"><i style="background:${PCOL[d.prog]}"></i>${esc(d.prog)}${d.id==="ofek"?BC:BN()}</button>`).join("");$("pills").querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>{sel=sel===b.dataset.p?"":b.dataset.p;chart()}))}
 function cmp(){
- $("cmp").innerHTML=CMP.map((c,i)=>{const m=Math.max(c[2],c[4])||1;return `<div class="cr" data-i="${i}" role="button" tabindex="0"><h4>${esc(c[1])}<span class="vd t-${c[7]}">${esc(c[6])}</span></h4><div class="br"><span class="lb">${esc(c[3])}</span><span class="tr"><i style="width:${(c[2]/m*100).toFixed(1)}%;background:var(--fol);opacity:.55"></i></span><span class="v">${fmt(c[2])}</span></div><div class="br"><span class="lb">${esc(c[5])}</span><span class="tr"><i style="width:${(c[4]/m*100).toFixed(1)}%;background:var(--blue)"></i></span><span class="v">${fmt(c[4])}</span></div><p class="nt">${esc(c[8])}</p></div>`}).join("");
+ $("cmp").innerHTML=CMP.map((c,i)=>{const m=Math.max(c[2],c[4])||1;return `<div class="cr" data-i="${i}" role="button" tabindex="0"><h4>${esc(c[1])}<span class="vd t-${c[7]}">${esc(c[6])}</span></h4><div class="br"><span class="lb">${esc(c[3])}</span><span class="tr"><i style="width:${(c[2]/m*100).toFixed(1)}%;background:#c7c7cc"></i></span><span class="v">${fmt(c[2])}</span></div><div class="br"><span class="lb">${esc(c[5])}</span><span class="tr"><i style="width:${(c[4]/m*100).toFixed(1)}%;background:linear-gradient(270deg,#0071e3,#4aa3ff)"></i></span><span class="v">${fmt(c[4])}</span></div><p class="nt">${esc(c[8])}</p></div>`}).join("");
  $("cmp").querySelectorAll(".cr").forEach(r=>{const f=()=>{const c=CMP[r.dataset.i];openIds([c[0]],byId[c[0]].t)};r.addEventListener("click",f);r.addEventListener("keydown",e=>{if(e.key==="Enter")f()})});
  $("other").innerHTML=OTHER.map(o=>`<li><b>${esc(o[0])}</b>${o[3]?`<a href="#items" data-id="${o[3]}" style="color:inherit">${esc(o[1])}</a>`:esc(o[1])}<br><span>${esc(o[2])}</span></li>`).join("");
  $("other").querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openIds([a.dataset.id],byId[a.dataset.id].t)}));
@@ -649,7 +668,7 @@ const KL={"הזדמנות":"t-opp","אתגר":"t-ch","פער":"t-ch","מעקב":
 function item(d){
  const b=(h,v,c)=>v?`<div class="${c||""}"><h4>${h}</h4><p>${esc(v)}</p></div>`:"";
  return `<details class="it" id="i-${d.id}"><summary><h3>${esc(d.t)}</h3><div class="side">${d.bud!=null?`<span class="amt">${fmt(d.bud)} מ׳</span>`:""}<span class="chev">⌄</span></div><p class="one">${esc(d.ja)}</p><div class="tags"><span class="tg ${KL[d.kind]}">${esc(d.kind)}</span><span class="tg">${esc(d.topic)}</span><span class="tg">${esc(d.owner)}</span></div></summary>
- <div class="body">${b("מה כתוב בהסכם",d.txt,"quote")}${b("רקע",d.bg)}${b("מה עושים",d.act)}${b("מה עוד לא ברור",d.q)}${d.budTxt?b("פריסה במיליוני ש\"ח",d.budTxt):""}${b("מקור",d.sec)}</div></details>`;
+ <div class="body">${b("מה כתוב בהסכם",d.txt,"quote")}${b("רקע",d.bg)}${b("מה עוד לא ברור",d.q)}${d.budTxt?b("פריסה במיליוני ש\"ח",d.budTxt):""}${b("מקור",d.sec)}</div></details>`;
 }
 function render(){const r=filtered();$("cnt").textContent=`${r.length} סעיפים`;$("list").innerHTML=r.length?r.map(item).join(""):`<div class="empty">לא נמצאו סעיפים. נסו נושא או חיפוש אחר.</div>`}
 function openIds(ids,label){
@@ -667,7 +686,7 @@ $("src").innerHTML=SRC.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`
 $("q").addEventListener("input",e=>{S.q=e.target.value;if(S.ids){S.ids=null;controls()}render()});
 $("sort").addEventListener("change",e=>{S.sort=e.target.value;render()});
 $("fltX").addEventListener("click",()=>{S.ids=null;controls();render()});
-$("copy").addEventListener("click",()=>{const r=filtered();const txt="ההסכמים הקואליציוניים 2026: עלייה, קליטה והסוכנות\n\n"+r.map((d,i)=>`${i+1}. ${d.t}${d.bud!=null?` (${fmt(d.bud)} מיליון ש"ח)`:""}\n   ${d.ja}${d.act?`\n   מה עושים: ${d.act}`:""}`).join("\n\n");navigator.clipboard?.writeText(txt).then(()=>toast(`הועתקו ${r.length} סעיפים`),()=>toast("ההעתקה נחסמה בדפדפן"))??toast("ההעתקה לא נתמכת כאן")});
+$("copy").addEventListener("click",()=>{const r=filtered();const txt="ההסכמים הקואליציוניים 2026: עלייה, קליטה והסוכנות\n\n"+r.map((d,i)=>`${i+1}. ${d.t}${d.bud!=null?` (${fmt(d.bud)} מיליון ש"ח)`:""}\n   ${d.ja}`).join("\n\n");navigator.clipboard?.writeText(txt).then(()=>toast(`הועתקו ${r.length} סעיפים`),()=>toast("ההעתקה נחסמה בדפדפן"))??toast("ההעתקה לא נתמכת כאן")});
 $("pRel").addEventListener("click",()=>{pRel=true;$("pRel").setAttribute("aria-pressed","true");$("pAll").setAttribute("aria-pressed","false");people()});
 $("pAll").addEventListener("click",()=>{pRel=false;$("pAll").setAttribute("aria-pressed","true");$("pRel").setAttribute("aria-pressed","false");people()});
 $("top").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
@@ -680,6 +699,8 @@ window.addEventListener("scroll",()=>$("top").classList.toggle("on",scrollY>700)
 /* reveal on scroll */
 const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvo.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll("section.ch>.wrap>h2,section.ch>.wrap>.intro,.chart,.other,.cover h1,.cover .lede").forEach(el=>{el.classList.add("rv");rvo.observe(el)});
+const cro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");cro.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
+document.querySelectorAll("#cmp .cr").forEach(el=>cro.observe(el));
 /* scroll focus */
 const FSEL="#figs .fig1,#tk .tc,#cmp .cr,#list .it,#tl .tli,#pg .pc";
 let fq=0;
