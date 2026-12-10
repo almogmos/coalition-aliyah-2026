@@ -66,7 +66,7 @@ button,select,input{font:inherit;color:inherit}
 </style>
 <header class="cover"><div class="wrap">
  <h1>מה ההסכמים הקואליציוניים אומרים על עלייה ועל הסוכנות</h1>
- <p class="lede">הממשלה ה-38 שמה את העלייה כיעד לאומי, מקצה לה בהסכמים כ-380 מיליון ש"ח לחמש שנים ומרכזת את הנושא במשרד אחד. כל הכסף הזה תלוי באישור תקציב המדינה.</p>
+ <p class="lede">הממשלה ה-38 שמה את העלייה כיעד לאומי, מקצה לה בהסכמים כ-556 מיליון ש"ח לחמש שנים, מתוכם כ-380 מיליון כסף חדש והשאר המשך של אופק ישראלי, ומרכזת את הנושא במשרד אחד. כל הכסף הזה תלוי באישור תקציב המדינה.</p>
  <div class="figs" id="figs"></div>
  <p class="cue">גללו למטה לעיקרי הדברים, או <a href="#items">קפצו לכל הסעיפים</a>.</p>
 </div></header>
@@ -327,6 +327,14 @@ section.ch>.wrap>h2{font-size:clamp(30px,4.2vw,48px);font-weight:800;letter-spac
 .tli .dot::before{background:var(--blue);box-shadow:0 0 0 5px rgba(0,113,227,.12)}
 footer{background:#fbfbfd;border-top:1px solid var(--line)}
 .top{background:rgba(29,29,31,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bdg{display:inline-block;font:700 12px/1.6 -apple-system,BlinkMacSystemFont,Heebo,sans-serif;border-radius:999px;padding:1px 9px;vertical-align:1px;white-space:nowrap}
+.bdg.nw{background:#dff6e7;color:#0a7a3f}.bdg.ct{background:#fff0d9;color:#a85a00}
+.split{display:grid;gap:8px;margin-top:4px}
+.sp{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;background:var(--soft);border-radius:14px;padding:9px 12px;font-size:14.5px;color:var(--mut)}
+.sp b{font-size:18px;color:var(--ink);font-weight:800}
+.fig1 .mini{margin-top:10px;font-size:14px;color:var(--ink)}
+.pill .bdg{margin-inline-start:2px}
+.pill[aria-pressed=true] .bdg{background:rgba(255,255,255,.2);color:#fff}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -581,7 +589,7 @@ let sel="";
 const S={q:"",topic:"",kind:"all",sort:"rec",ids:null,label:""};
 
 const TK=[
-{big:fmt(fresh)+" מ׳ ש\"ח",tone:"opp",h:"תקציבים לעלייה ולקליטה בהסכמים",p:"על פני חמש שנים, 2027 עד 2031: תוכנית לאומית (330), ביחד לקליטה בקהילה (40), נתיב (10) ומידע ברוסית (1.5). אופק ישראלי (175) ממשיך באותו היקף כמו היום.",ids:["plan","byOlim","nativ","byRus","ofek"]},
+{big:fmt(grand)+" מ׳ ש\"ח",tone:"opp",h:"תקציבים לעלייה ולקליטה בהסכמים",p:"על פני חמש שנים, 2027 עד 2031. חלק מהכסף חדש וחלק ממשיך תקציב קיים:",split:1,ids:["plan","byOlim","nativ","byRus","ofek"]},
 {big:"משרד אחד",tone:"opp",h:"עלייה, נתיב, גיור ותפוצות תחת שר אחד",p:"אלכס קושניר מישראל ביתנו, מנכ\"ל משרד העלייה לשעבר, מקבל את נתיב, את מערך הגיור ואת משרד התפוצות.",ids:["nativ","conv","dias"]},
 {big:"שותפה",tone:"opp",h:"הסוכנות מוזכרת בשמה כשותפה",p:"הממשלה תגבש מיזמים משותפים עם המוסדות הלאומיים, הסוכנות וההסתדרות הציונית, לעידוד עלייה ולקליטה.",ids:["joint"]},
 {big:"מאי 2027",tone:"ch",h:"הכסף תלוי באישור התקציב",p:"התקציב לא יעלה להצבעה סופית לפני חוק יסוד: השירות. עד אז תקציב המשכי, בלי כסף חדש.",ids:["budget"]},
@@ -601,17 +609,20 @@ const CMP=[
 const OTHER=[["230 מ׳ ש\"ח","ארגונים מעודדי עלייה (ישראל ביתנו)","קופה קיימת שמורחבת. מיועדת לארגונים שאינם הסוכנות.","orgs"],["20 מ׳ ש\"ח","זרמים ביהדות, בחלוקה דרך הסוכנות (הדמוקרטים)","5 מיליון בשנה, 2027 עד 2030. לא בתחום העלייה והקליטה.",""],["עד 30 מ׳ ש\"ח","תלמידי חו\"ל בישיבות (הסכם כללי)","בפרק הישיבות. לא של הסוכנות או של מסע.","yesh"],["22.4 מ׳ ש\"ח","תנועות נוער עולמיות (הדמוקרטים)","5.6 מיליון בשנה, 2027 עד 2030, במשרד החינוך.",""]];
 const STEPS=[["plan","מסמך עמדה לתוכנית הלאומית","להגיש לשר ולמנכ\"ל מסמך עם פילוח יעדים, ולבקש מקום בצוות הכתיבה."],["bm","בני מנשה: תקצוב לנובמבר 2027 ואילך","לוודא שהגל של מאי יוצא בזמן, ולקדם כבר עכשיו תקציב לגלים שאחריו."],["budget","לתכנן רבעון ראשון בתקציב המשכי","ולהכין חבילת מוכנות למימוש מהיר אחרי אישור התקציב."],["ethi","תרחישי ביצוע לאתיופיה","עלות ולוחות זמנים לעליית 1,226 הממתינים, להצגה לשר."],["joint","3 עד 4 מיזמים משותפים מוכנים","עם תקציב ויעדים, להצגה לשר ברבעון הראשון."],["heb","להחזיר את האולפנים העירוניים לסוכנות","להעלות את זה בוועדה הבין-משרדית על הוראת העברית."],["jobs","שיתוף פעולה בתכניות העלייה התעסוקתיות","כולל בחינה של מאגר מועמדים משותף לפי מקצוע."],["nativ","פגישת עבודה עם נתיב והמשרד","על רציפות בדיקות הזכאות במעבר בין המשרדים."]];
 
-function figs(){$("figs").innerHTML=[[fmt(fresh)+" מ׳",'ש"ח שמוקצים בהסכמים לעלייה וקליטה, על פני 5 שנים (2027 עד 2031), בכפוף לאישור התקציב'],["1,000,000","עולים בעשור, היעד הלאומי"],["3","גופים עוברים לשר העלייה: נתיב, מערך הגיור ומשרד התפוצות"],["מאי 2027","המועד האחרון לאישור התקציב. הכסף מההסכמים תלוי בו"]].map(f=>`<div class="fig1"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("")}
+function figs(){$("figs").innerHTML=[[fmt(grand)+" מ׳",'ש"ח לעלייה וקליטה בהסכמים, על פני 5 שנים (2027 עד 2031), בכפוף לאישור התקציב',1],["1,000,000","עולים בעשור, היעד הלאומי"],["3","גופים עוברים לשר העלייה: נתיב, מערך הגיור ומשרד התפוצות"],["מאי 2027","המועד האחרון לאישור התקציב. הכסף מההסכמים תלוי בו"]].map(f=>`<div class="fig1"><b>${esc(f[0])}</b><span>${esc(f[1])}</span>${f[2]?`<span class="mini"><span class="bdg nw">חדש</span> ${fmt(fresh)} &nbsp;<span class="bdg ct">ממשיך</span> ${fmt(cont)}</span>`:""}</div>`).join("")}
+const BN=(t)=>`<span class="bdg nw">חדש</span>`,BC=`<span class="bdg ct">ממשיך</span>`;
+const SPLIT=()=>`<div class="split"><span class="sp"><span class="bdg nw">חדש</span><b>${fmt(fresh)}</b> תוכנית לאומית, ביחד, נתיב, מידע ברוסית</span><span class="sp"><span class="bdg ct">ממשיך</span><b>${fmt(cont)}</b> אופק ישראלי, באותו היקף כמו היום</span></div>`;
+const OFK=(c)=>`repeating-linear-gradient(135deg,${c} 0 6px,color-mix(in srgb,${c} 45%,#fff) 6px 10px)`;
 function chart(){
  const d=sel&&progs.find(p=>p.prog===sel);
  const vals=YRS.map((_,i)=>d?d.y[i]:tot[i]);const mx=Math.max(...vals)||1;
- $("cols").innerHTML=YRS.map((y,i)=>{const segs=(d?[d]:progs).filter(p=>p.y[i]>0);return `<div class="col"><div class="tot">${fmt(vals[i])||"0"}</div><div class="stk" style="height:${(vals[i]/mx*85).toFixed(1)}%">${segs.map(p=>`<i title="${esc(p.prog)}: ${fmt(p.y[i])}" style="flex:${p.y[i]};background:${PCOL[p.prog]}"></i>`).join("")}</div><div class="yr">${y}</div></div>`}).join("");
+ $("cols").innerHTML=YRS.map((y,i)=>{const segs=(d?[d]:progs).filter(p=>p.y[i]>0);return `<div class="col"><div class="tot">${fmt(vals[i])||"0"}</div><div class="stk" style="height:${(vals[i]/mx*85).toFixed(1)}%">${segs.map(p=>`<i title="${esc(p.prog)}: ${fmt(p.y[i])}" style="flex:${p.y[i]};background:${p.id==="ofek"?OFK(PCOL[p.prog]):PCOL[p.prog]}"></i>`).join("")}</div><div class="yr">${y}</div></div>`}).join("");
  $("pills").classList.toggle("sel",!!d);$("pills").querySelectorAll(".pill").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===sel));
- $("csub").textContent=d?`מציג רק: ${sel}, סה"כ ${fmt(d.bud)} מיליון${d.id==="ofek"?", המשך של התקציב הקיים":""}. לחיצה חוזרת מחזירה את הכול.`:`סה"כ ${fmt(grand)} מיליון, מהם ${fmt(fresh)} לתוכניות שבהסכמים ו-${fmt(cont)} המשך של אופק ישראלי. לחצו על תוכנית כדי לראות רק אותה.`;
+ $("csub").innerHTML=d?`${d.id==="ofek"?BC:BN()} מציג רק: ${esc(sel)}, סה"כ ${fmt(d.bud)} מיליון${d.id==="ofek"?", המשך של התקציב הקיים":", כסף חדש"}. לחיצה חוזרת מחזירה את הכול.`:`סה"כ <b>${fmt(grand)}</b> מיליון: <span class="bdg nw">חדש</span> ${fmt(fresh)} &nbsp;<span class="bdg ct">ממשיך</span> ${fmt(cont)} (אופק ישראלי, מסומן בפסים). לחצו על תוכנית כדי לראות רק אותה.`;
  $("pnote").classList.toggle("on",!!d);$("pnote").innerHTML=d?`${esc(d.ja)} <a href="#items" id="pgo">לסעיף המלא</a>`:"";
  $("pgo")?.addEventListener("click",e=>{e.preventDefault();openIds([d.id],d.t)});
 }
-function pills(){$("pills").innerHTML=progs.slice().sort((a,b)=>b.bud-a.bud).map(d=>`<button class="pill" data-p="${esc(d.prog)}" aria-pressed="false"><i style="background:${PCOL[d.prog]}"></i>${esc(d.prog)}${d.id==="ofek"?" (המשך)":""}</button>`).join("");$("pills").querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>{sel=sel===b.dataset.p?"":b.dataset.p;chart()}))}
+function pills(){$("pills").innerHTML=progs.slice().sort((a,b)=>b.bud-a.bud).map(d=>`<button class="pill" data-p="${esc(d.prog)}" aria-pressed="false"><i style="background:${PCOL[d.prog]}"></i>${esc(d.prog)}${d.id==="ofek"?BC:BN()}</button>`).join("");$("pills").querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>{sel=sel===b.dataset.p?"":b.dataset.p;chart()}))}
 function cmp(){
  $("cmp").innerHTML=CMP.map((c,i)=>{const m=Math.max(c[2],c[4])||1;return `<div class="cr" data-i="${i}" role="button" tabindex="0"><h4>${esc(c[1])}<span class="vd t-${c[7]}">${esc(c[6])}</span></h4><div class="br"><span class="lb">${esc(c[3])}</span><span class="tr"><i style="width:${(c[2]/m*100).toFixed(1)}%;background:var(--fol);opacity:.55"></i></span><span class="v">${fmt(c[2])}</span></div><div class="br"><span class="lb">${esc(c[5])}</span><span class="tr"><i style="width:${(c[4]/m*100).toFixed(1)}%;background:var(--blue)"></i></span><span class="v">${fmt(c[4])}</span></div><p class="nt">${esc(c[8])}</p></div>`}).join("");
  $("cmp").querySelectorAll(".cr").forEach(r=>{const f=()=>{const c=CMP[r.dataset.i];openIds([c[0]],byId[c[0]].t)};r.addEventListener("click",f);r.addEventListener("keydown",e=>{if(e.key==="Enter")f()})});
@@ -619,7 +630,7 @@ function cmp(){
  $("other").querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openIds([a.dataset.id],byId[a.dataset.id].t)}));
 }
 function home(){
- $("tk").innerHTML=TK.map((t,i)=>`<div class="tc"><span class="tone t-${t.tone}">${t.tone==="opp"?"הזדמנות":"אתגר"}</span><div class="big">${esc(t.big)}</div><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p><button data-i="${i}">לסעיפים (${t.ids.length}) ↓</button></div>`).join("");
+ $("tk").innerHTML=TK.map((t,i)=>`<div class="tc"><span class="tone t-${t.tone}">${t.tone==="opp"?"הזדמנות":"אתגר"}</span><div class="big">${esc(t.big)}</div><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p>${t.split?SPLIT():""}<button data-i="${i}">לסעיפים (${t.ids.length}) ↓</button></div>`).join("");
  $("tk").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const t=TK[b.dataset.i];openIds(t.ids,t.h)}));
 }
 function controls(){
